@@ -1,0 +1,4 @@
+com.happyhour.webview.test.app-androidTest-0 C:\PROYECTOS\Happy Hour\android\Happy Hour WebView\app\build\generated\res\resValues\androidTest\debug
+com.happyhour.webview.test.app-mergeDebugAndroidTestResources-1 C:\PROYECTOS\Happy Hour\android\Happy Hour WebView\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.happyhour.webview.test.app-mergeDebugAndroidTestResources-2 C:\PROYECTOS\Happy Hour\android\Happy Hour WebView\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.happyhour.webview.test.app-merged_res-3 C:\PROYECTOS\Happy Hour\android\Happy Hour WebView\app\build\intermediates\merged_res\debugAndroidTest

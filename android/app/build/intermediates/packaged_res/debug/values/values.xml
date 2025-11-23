@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#667eea</color>
-    <string name="app_name">Happy Hour WebView</string>
+    <string name="app_name">Sip &amp; Save</string>
+    <style name="Theme.HappyHour" parent="Theme.AppCompat.Light.NoActionBar">
+        
+        <item name="colorPrimary">@color/ic_launcher_background</item>
+        <item name="colorPrimaryDark">@android:color/black</item>
+        <item name="colorAccent">@color/ic_launcher_background</item>
+    </style>
+    <style name="Theme.HappyHour.Splash" parent="Theme.HappyHour">
+        <item name="android:windowBackground">@drawable/splash_screen</item>
+    </style>
 </resources>

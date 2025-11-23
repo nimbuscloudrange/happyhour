@@ -1,4 +1,4 @@
-# Happy Hour WebView - Android App
+# Sip & Save - Android App
 
 An Android application that uses HTML5 as its complete UI, with full support for:
 - Receiving input from the HTML5 interface

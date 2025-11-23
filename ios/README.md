@@ -1,4 +1,4 @@
-# Happy Hour iOS App
+# Sip & Save iOS App
 
 A SwiftUI iOS app that displays HTML content from the app bundle using WKWebView.
 
@@ -15,8 +15,8 @@ A SwiftUI iOS app that displays HTML content from the app bundle using WKWebView
 ## Project Structure
 
 ```
-Happy Hour/
-├── Happy_HourApp.swift    # Main app entry point (@main)
+Sip & Save/
+├── Sip_SaveApp.swift    # Main app entry point (@main)
 ├── ContentView.swift       # SwiftUI view with WKWebView
 ├── AdMobBannerView.swift   # AdMob banner ad component
 └── index.html             # HTML file to display
@@ -30,7 +30,7 @@ Happy Hour/
 2. Select **File** → **New** → **Project**
 3. Choose **iOS** → **App**
 4. Configure your project:
-   - **Product Name**: `Happy Hour`
+   - **Product Name**: `Sip & Save`
    - **Interface**: SwiftUI
    - **Language**: Swift
    - **Use Core Data**: No
@@ -38,9 +38,9 @@ Happy Hour/
 
 ### 2. Add Files to Project
 
-1. **Replace the default app file** with `Happy_HourApp.swift`
-   - Delete the default `App.swift` or `Happy_HourApp.swift` if it exists
-   - Add the provided `Happy_HourApp.swift` to your project
+1. **Replace the default app file** with `Sip_SaveApp.swift`
+   - Delete the default `App.swift` or `Sip_SaveApp.swift` if it exists
+   - Add the provided `Sip_SaveApp.swift` to your project
 
 2. **Add ContentView.swift**
    - Delete the default `ContentView.swift` if it exists
@@ -51,7 +51,7 @@ Happy Hour/
 
 4. **Add index.html**
    - Right-click on your project in the navigator
-   - Select **Add Files to "Happy Hour"...**
+   - Select **Add Files to "Sip & Save"...**
    - Select `index.html`
    - **Important**: In the dialog, make sure:
      - ✅ **Copy items if needed** is checked
@@ -73,7 +73,7 @@ Happy Hour/
      platform :ios, '14.0'
      use_frameworks!
      
-     target 'Happy Hour' do
+     target 'Sip & Save' do
        pod 'Google-Mobile-Ads-SDK'
      end
      ```
@@ -115,17 +115,17 @@ Happy Hour/
 In Xcode, permissions and security settings are configured directly in the target settings:
 
 1. **Select your project** in the navigator
-2. **Select your app target** (Happy Hour)
+2. **Select your app target** (Sip & Save)
 3. Go to the **Info** tab
 4. Under **Custom iOS Target Properties**, add the following keys:
 
    **Location Permissions:**
    - Key: `Privacy - Location When In Use Usage Description`
      - Type: `String`
-     - Value: `This app needs access to your location to show nearby happy hour spots.`
+     - Value: `This app needs access to your location to show nearby spots.`
    - Key: `Privacy - Location Always and When In Use Usage Description`
      - Type: `String`
-     - Value: `This app needs access to your location to show nearby happy hour spots.`
+     - Value: `This app needs access to your location to show nearby spots.`
 
 5. **Configure App Transport Security** (for external URLs):
    - In the same **Info** tab, expand **App Transport Security Settings**
@@ -167,7 +167,7 @@ In Xcode, permissions and security settings are configured directly in the targe
 
 ## How It Works
 
-- **Happy_HourApp.swift**: Uses the `@main` attribute to mark the app entry point. This is the modern SwiftUI app lifecycle. Initializes the Google Mobile Ads SDK on app launch.
+- **Sip_SaveApp.swift**: Uses the `@main` attribute to mark the app entry point. This is the modern SwiftUI app lifecycle. Initializes the Google Mobile Ads SDK on app launch.
 
 - **ContentView.swift**: Contains a SwiftUI view that wraps a `WKWebView` (via `UIViewRepresentable`) to load and display the HTML content from the bundle. The WebView is configured to allow external resources and JavaScript execution. Includes a banner ad at the bottom.
 
@@ -273,7 +273,7 @@ To add additional domains:
 
 The app requests location permissions to:
 - Get the user's current location
-- Show nearby happy hour spots
+- Show nearby spots
 - Calculate distances
 
 The permission descriptions are configured in the target's **Info** tab (see Setup Instructions step 3):

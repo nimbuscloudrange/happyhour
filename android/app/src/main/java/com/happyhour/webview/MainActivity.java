@@ -32,6 +32,8 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Switch back to the main theme after splash
+        setTheme(R.style.Theme_HappyHour);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         
@@ -298,4 +300,3 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 }
-
