@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.HappyHour" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/ic_launcher_background</item>
+        <item name="colorPrimaryDark">@android:color/black</item>
+        <item name="colorAccent">@color/ic_launcher_background</item>
+    </style>
+
+    <style name="Theme.HappyHour.Splash" parent="Theme.HappyHour">
+        <item name="android:windowBackground">@drawable/splash_screen</item>
+    </style>
+</resources>
