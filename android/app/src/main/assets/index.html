@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Happy Hour</title>
+    <title>Sip &amp; Save</title>
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC08tp4uFJ3KNFdkJxZdiQxCUffNu5mgT4&libraries=places"></script>
     <style>
         * {
@@ -34,7 +34,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .logo-title {
@@ -55,7 +55,10 @@
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
+            flex-wrap: nowrap;
+            justify-content: flex-end;
+            width: 100%;
         }
 
         .zoom-control {
@@ -65,6 +68,7 @@
             background: rgba(255,255,255,0.2);
             padding: 8px 12px;
             border-radius: 20px;
+            min-width: 0;
         }
 
         .zoom-slider {
@@ -100,12 +104,16 @@
             background: rgba(255,255,255,0.9);
             color: #667eea;
             border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
             font-weight: 600;
             cursor: pointer;
             font-size: 14px;
             transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-location:hover {
@@ -115,58 +123,168 @@
         }
 
         /* Categories */
-        .categories {
-            background: white;
-            padding: 15px 20px;
-            overflow-x: auto;
-            white-space: nowrap;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .categories::-webkit-scrollbar {
-            display: none;
-        }
-
-        .category-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            margin-right: 10px;
-            background: #f0f0f0;
-            border: 2px solid transparent;
-            border-radius: 25px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 14px;
-            color: #333;
-        }
-
-        .category-btn.active {
-            background: #667eea;
-            color: white;
-            border-color: #667eea;
-        }
-
-        .category-btn:hover {
-            background: #e0e0e0;
-        }
-
-        .category-btn.active:hover {
-            background: #5568d3;
-        }
-
         /* Map */
         .map-container {
             width: 100%;
             height: 300px;
             background: #e0e0e0;
             position: relative;
+            transition: height 0.3s ease;
+        }
+
+        .map-container.collapsed {
+            height: 80px;
         }
 
         #map {
             width: 100%;
             height: 100%;
+        }
+
+        .map-toggle {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background 0.3s ease;
+        }
+
+        .filters-sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            transform: translateX(100%);
+            width: 320px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+            z-index: 1500;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .filters-sidebar.active {
+            transform: translateX(0);
+        }
+
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1400;
+        }
+
+        .sidebar-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .sidebar-close {
+            border: none;
+            background: #f5f5f5;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .filters-body {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-chip.active {
+            background: #667eea;
+            color: #fff;
+            border-color: #667eea;
+        }
+
+        .range-display {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .dual-slider {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filters-sidebar input[type="range"] {
+            width: 100%;
+        }
+
+        .btn-apply {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #667eea;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-apply:hover {
+            background: #5568d3;
         }
 
         /* Spots Section */
@@ -192,13 +310,53 @@
             font-size: 14px;
         }
 
-        .spots-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .category-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .category-row {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .category-row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .category-row-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .category-row-count {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .category-row-list {
+            display: flex;
             gap: 15px;
-            max-height: calc(100vh - 600px);
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .category-row-list::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .category-row-list::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.2);
+            border-radius: 3px;
         }
 
         /* Spot Card */
@@ -209,6 +367,7 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             cursor: pointer;
             transition: all 0.3s;
+            min-width: 240px;
         }
 
         .spot-card:hover {
@@ -269,6 +428,7 @@
             color: #666;
             margin-bottom: 8px;
             display: -webkit-box;
+            line-clamp: 2;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
@@ -357,7 +517,7 @@
 
         .modal-close {
             position: absolute;
-            top: 15px;
+            top: 55px;
             right: 15px;
             background: rgba(0,0,0,0.6);
             color: white;
@@ -613,8 +773,16 @@
             }
             
             .header-controls {
-                flex-direction: column;
-                gap: 10px;
+                flex-direction: row;
+                justify-content: flex-end;
+            }
+
+            .filters-sidebar {
+                width: 100%;
+            }
+
+            .category-row {
+                padding: 16px;
             }
         }
     </style>
@@ -622,44 +790,91 @@
 <body>
     <!-- Header -->
     <div class="header">
-        <div class="header-top">
-            <div class="logo-title">
-                <span class="logo">🍻</span>
-                <span class="app-title">Happy Hour</span>
+            <div class="header-top">
+                <div class="logo-title">
+                    <span class="logo">🍻</span>
+                    <span class="app-title">Sip &amp; Save</span>
+                </div>
             </div>
             <div class="header-controls">
                 <div class="zoom-control">
                     <span style="font-size: 12px;">🔍</span>
                     <input type="range" class="zoom-slider" id="zoomSlider" min="10" max="20" value="15" step="1">
                 </div>
-                <button class="btn-location" onclick="useMyLocation()">📍 Use my location</button>
-            </div>
+                <button class="btn-location" onclick="useMyLocation()" title="Use my location">📍</button>
+                <button class="btn-location" onclick="openFilters()" title="Open filters">≡</button>
         </div>
     </div>
 
-    <!-- Categories -->
-    <div class="categories">
-        <button class="category-btn" data-category="Tacos" onclick="toggleCategory('Tacos')">Tacos</button>
-        <button class="category-btn" data-category="Wings" onclick="toggleCategory('Wings')">Wings</button>
-        <button class="category-btn" data-category="Rooftop" onclick="toggleCategory('Rooftop')">Rooftop</button>
-        <button class="category-btn" data-category="Date Night" onclick="toggleCategory('Date Night')">Date Night</button>
-        <button class="category-btn" data-category="Sports Bar" onclick="toggleCategory('Sports Bar')">Sports Bar</button>
-        <button class="category-btn" data-category="Patios" onclick="toggleCategory('Patios')">Patios</button>
-        <button class="category-btn" data-category="Late Night" onclick="toggleCategory('Late Night')">Late Night</button>
+    <!-- Map -->
+    <div class="map-container collapsed" id="mapContainer">
+        <div id="map"></div>
+        <button class="map-toggle" id="mapToggle" onclick="toggleMapCollapse()" aria-label="Expand map">▼</button>
     </div>
 
-    <!-- Map -->
-    <div class="map-container">
-        <div id="map"></div>
-    </div>
+    <!-- Floating Filters -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeFilters()"></div>
+    <aside class="filters-sidebar" id="filtersSidebar">
+        <div class="filters-header">
+            <h3>Filters</h3>
+            <button class="sidebar-close" onclick="closeFilters()">×</button>
+        </div>
+        <div class="filters-body">
+            <div class="filter-group">
+                <h4>Categories</h4>
+                <div class="filter-chips" id="categoryFilters">
+                    <button class="filter-chip" data-category="Tacos" onclick="toggleCategory('Tacos')">Tacos</button>
+                    <button class="filter-chip" data-category="Wings" onclick="toggleCategory('Wings')">Wings</button>
+                    <button class="filter-chip" data-category="Rooftop" onclick="toggleCategory('Rooftop')">Rooftop</button>
+                    <button class="filter-chip" data-category="Date Night" onclick="toggleCategory('Date Night')">Date Night</button>
+                    <button class="filter-chip" data-category="Sports Bar" onclick="toggleCategory('Sports Bar')">Sports Bar</button>
+                    <button class="filter-chip" data-category="Patios" onclick="toggleCategory('Patios')">Patios</button>
+                    <button class="filter-chip" data-category="Late Night" onclick="toggleCategory('Late Night')">Late Night</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h4>Maximum Distance</h4>
+                <div class="range-display" id="distanceLabel">15 mi</div>
+                <input type="range" id="distanceSlider" min="1" max="25" value="15">
+            </div>
+            <div class="filter-group">
+                <h4>Days of the Week</h4>
+                <div class="filter-chips" id="daysFilter">
+                    <button class="filter-chip" data-day="Monday" onclick="toggleDay('Monday')">Mon</button>
+                    <button class="filter-chip" data-day="Tuesday" onclick="toggleDay('Tuesday')">Tue</button>
+                    <button class="filter-chip" data-day="Wednesday" onclick="toggleDay('Wednesday')">Wed</button>
+                    <button class="filter-chip" data-day="Thursday" onclick="toggleDay('Thursday')">Thu</button>
+                    <button class="filter-chip" data-day="Friday" onclick="toggleDay('Friday')">Fri</button>
+                    <button class="filter-chip" data-day="Saturday" onclick="toggleDay('Saturday')">Sat</button>
+                    <button class="filter-chip" data-day="Sunday" onclick="toggleDay('Sunday')">Sun</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h4>Deals Time Range</h4>
+                <div class="range-display" id="dealsLabel">3:00 PM - 9:00 PM</div>
+                <div class="dual-slider">
+                    <input type="range" id="dealsStart" min="0" max="24" value="15">
+                    <input type="range" id="dealsEnd" min="0" max="24" value="21">
+                </div>
+            </div>
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <div class="range-display" id="priceLabel">$ - $$$$</div>
+                <div class="dual-slider">
+                    <input type="range" id="priceMin" min="1" max="4" value="1" step="1">
+                    <input type="range" id="priceMax" min="1" max="4" value="4" step="1">
+                </div>
+            </div>
+            <button class="btn-apply" onclick="closeFilters()">Apply Filters</button>
+        </div>
+    </aside>
 
     <!-- Spots Section -->
     <div class="spots-section">
         <div class="spots-header">
-            <h2 class="spots-title">Spots Nearby</h2>
             <span class="results-count" id="resultsCount">0 results</span>
         </div>
-        <div class="spots-grid" id="spotsGrid">
+        <div class="category-rows" id="spotsGrid">
             <div class="loading">
                 <div class="spinner"></div>
                 <div>Loading spots...</div>
@@ -689,6 +904,8 @@
         // const API_BASE_URL = 'http://192.168.100.152:3000/api';  // local server
         const API_BASE_URL = 'https://wcu.co/happyhour';  // production server
         const DEFAULT_IMAGE_URL = 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400';
+        const CATEGORY_OPTIONS = ['Tacos', 'Wings', 'Rooftop', 'Date Night', 'Sports Bar', 'Patios', 'Late Night'];
+        const DAYS_OF_WEEK = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 
         // Global variables
         let map;
@@ -696,6 +913,11 @@
         let markers = [];
         let currentSpots = [];
         let selectedCategories = new Set();
+        let selectedDays = new Set();
+        let maxDistance = 15;
+        let dealsTimeRange = { start: 15, end: 21 };
+        let priceRange = { min: 1, max: 4 };
+        let isMapCollapsed = true;
         let currentSpot = null;
         let carouselInterval = null;
         let currentRating = 0;
@@ -704,7 +926,129 @@
         function init() {
             initMap();
             initZoomSlider();
+            initFilterControls();
+            updateDayButtons();
+            updateDistanceLabel();
+            updateDealsLabel();
+            updatePriceLabel();
             loadSpots();
+        }
+
+        function toggleMapCollapse() {
+            isMapCollapsed = !isMapCollapsed;
+            const container = document.getElementById('mapContainer');
+            const toggle = document.getElementById('mapToggle');
+            container.classList.toggle('collapsed', isMapCollapsed);
+            toggle.textContent = isMapCollapsed ? '▼' : '▲';
+            toggle.setAttribute('aria-label', isMapCollapsed ? 'Expand map' : 'Collapse map');
+        }
+
+        function openFilters() {
+            document.getElementById('filtersSidebar').classList.add('active');
+            document.getElementById('sidebarBackdrop').classList.add('active');
+        }
+
+        function closeFilters() {
+            document.getElementById('filtersSidebar').classList.remove('active');
+            document.getElementById('sidebarBackdrop').classList.remove('active');
+        }
+
+        function initFilterControls() {
+            const distanceSlider = document.getElementById('distanceSlider');
+            distanceSlider.addEventListener('input', (e) => {
+                maxDistance = Number(e.target.value);
+                updateDistanceLabel();
+                filterAndDisplaySpots();
+            });
+
+            const dealsStart = document.getElementById('dealsStart');
+            const dealsEnd = document.getElementById('dealsEnd');
+            dealsStart.addEventListener('input', () => handleDealsSliderChange('start'));
+            dealsEnd.addEventListener('input', () => handleDealsSliderChange('end'));
+
+            const priceMin = document.getElementById('priceMin');
+            const priceMax = document.getElementById('priceMax');
+            priceMin.addEventListener('input', () => handlePriceSliderChange('min'));
+            priceMax.addEventListener('input', () => handlePriceSliderChange('max'));
+        }
+
+        function updateDistanceLabel() {
+            const label = document.getElementById('distanceLabel');
+            if (label) {
+                label.textContent = `${maxDistance} mi`;
+            }
+        }
+
+        function handleDealsSliderChange(changed) {
+            const startInput = document.getElementById('dealsStart');
+            const endInput = document.getElementById('dealsEnd');
+            let startVal = Number(startInput.value);
+            let endVal = Number(endInput.value);
+
+            if (startVal >= endVal) {
+                if (changed === 'start') {
+                    startVal = endVal - 1;
+                    startInput.value = startVal;
+                } else {
+                    endVal = startVal + 1;
+                    endInput.value = endVal;
+                }
+            }
+
+            dealsTimeRange = { start: startVal, end: endVal };
+            updateDealsLabel();
+            filterAndDisplaySpots();
+        }
+
+        function updateDealsLabel() {
+            const label = document.getElementById('dealsLabel');
+            if (label) {
+                label.textContent = `${formatHour(dealsTimeRange.start)} - ${formatHour(dealsTimeRange.end)}`;
+            }
+        }
+
+        function handlePriceSliderChange(changed) {
+            const minInput = document.getElementById('priceMin');
+            const maxInput = document.getElementById('priceMax');
+            let minVal = Number(minInput.value);
+            let maxVal = Number(maxInput.value);
+
+            if (minVal > maxVal) {
+                if (changed === 'min') {
+                    maxVal = minVal;
+                    maxInput.value = maxVal;
+                } else {
+                    minVal = maxVal;
+                    minInput.value = minVal;
+                }
+            }
+
+            priceRange = { min: minVal, max: maxVal };
+            updatePriceLabel();
+            filterAndDisplaySpots();
+        }
+
+        function updatePriceLabel() {
+            const label = document.getElementById('priceLabel');
+            if (label) {
+                label.textContent = `${'$'.repeat(priceRange.min)} - ${'$'.repeat(priceRange.max)}`;
+            }
+        }
+
+        function toggleDay(day) {
+            if (selectedDays.has(day)) {
+                selectedDays.delete(day);
+            } else {
+                selectedDays.add(day);
+            }
+            updateDayButtons();
+            filterAndDisplaySpots();
+        }
+
+        function updateDayButtons() {
+            document.querySelectorAll('[data-day]').forEach(btn => {
+                btn.classList.toggle('active', selectedDays.has(btn.dataset.day));
+            });
         }
 
         // Initialize Google Map
@@ -775,10 +1119,14 @@
             const btn = document.querySelector(`[data-category="${category}"]`);
             if (selectedCategories.has(category)) {
                 selectedCategories.delete(category);
-                btn.classList.remove('active');
+                if (btn) {
+                    btn.classList.remove('active');
+                }
             } else {
                 selectedCategories.add(category);
-                btn.classList.add('active');
+                if (btn) {
+                    btn.classList.add('active');
+                }
             }
             filterAndDisplaySpots();
         }
@@ -898,12 +1246,127 @@
 
         // Get filtered spots
         function getFilteredSpots() {
-            if (selectedCategories.size === 0) {
-                return currentSpots;
+            return currentSpots.filter(spot => {
+                const categories = Array.isArray(spot.categories) ? spot.categories : [];
+                const matchesCategory = selectedCategories.size === 0 || categories.some(cat => selectedCategories.has(cat));
+                const matchesDistance = typeof spot.distance === 'number' ? spot.distance <= maxDistance : true;
+                const spotDays = getSpotDays(spot);
+                const matchesDay = selectedDays.size === 0 || spotDays.some(day => selectedDays.has(day));
+                const matchesDeals = matchesDealRange(spot);
+                const matchesPrice = matchesPriceRange(spot);
+                return matchesCategory && matchesDistance && matchesDay && matchesDeals && matchesPrice;
+            });
+        }
+
+        function getSpotDays(spot) {
+            if (Array.isArray(spot.days)) {
+                return spot.days.map(capitalizeDay);
             }
-            return currentSpots.filter(spot => 
-                spot.categories.some(cat => selectedCategories.has(cat))
-            );
+            if (Array.isArray(spot.availableDays)) {
+                return spot.availableDays.map(capitalizeDay);
+            }
+            if (spot.hours && typeof spot.hours === 'object') {
+                return Object.keys(spot.hours).map(capitalizeDay);
+            }
+            return [];
+        }
+
+        function capitalizeDay(day) {
+            if (!day) return '';
+            const lower = day.toLowerCase();
+            return lower.charAt(0).toUpperCase() + lower.slice(1);
+        }
+
+        function matchesDealRange(spot) {
+            const range = getSpotDealRange(spot);
+            if (!range) {
+                return true;
+            }
+            return range.start < dealsTimeRange.end && range.end > dealsTimeRange.start;
+        }
+
+        function getSpotDealRange(spot) {
+            if (spot.dealsTimeRange && typeof spot.dealsTimeRange === 'object') {
+                const start = parseHourValue(spot.dealsTimeRange.start);
+                const end = parseHourValue(spot.dealsTimeRange.end);
+                if (start !== null && end !== null) {
+                    return { start, end };
+                }
+            }
+            if (spot.happyHour && typeof spot.happyHour === 'object') {
+                const start = parseHourValue(spot.happyHour.start);
+                const end = parseHourValue(spot.happyHour.end);
+                if (start !== null && end !== null) {
+                    return { start, end };
+                }
+            }
+            if (spot.hours && typeof spot.hours === 'object' && spot.hours.happyHour) {
+                const { start, end } = spot.hours.happyHour;
+                const parsedStart = parseHourValue(start);
+                const parsedEnd = parseHourValue(end);
+                if (parsedStart !== null && parsedEnd !== null) {
+                    return { start: parsedStart, end: parsedEnd };
+                }
+            }
+            return null;
+        }
+
+        function parseHourValue(value) {
+            if (typeof value === 'number') {
+                return value;
+            }
+            if (typeof value !== 'string') {
+                return null;
+            }
+            const match = value.trim().match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
+            if (!match) return null;
+            let hour = parseInt(match[1], 10);
+            const minutes = match[2] ? parseInt(match[2], 10) : 0;
+            const meridiem = match[3];
+            if (meridiem) {
+                const upper = meridiem.toUpperCase();
+                if (upper === 'PM' && hour !== 12) {
+                    hour += 12;
+                }
+                if (upper === 'AM' && hour === 12) {
+                    hour = 0;
+                }
+            }
+            return hour + minutes / 60;
+        }
+
+        function matchesPriceRange(spot) {
+            const level = getSpotPriceLevel(spot);
+            if (level === null) {
+                return true;
+            }
+            return level >= priceRange.min && level <= priceRange.max;
+        }
+
+        function getSpotPriceLevel(spot) {
+            if (typeof spot.priceLevel === 'number') {
+                return spot.priceLevel;
+            }
+            if (typeof spot.priceRange === 'string') {
+                const dollars = (spot.priceRange.match(/\$/g) || []).length;
+                return dollars || null;
+            }
+            if (typeof spot.averagePrice === 'number') {
+                if (spot.averagePrice <= 10) return 1;
+                if (spot.averagePrice <= 20) return 2;
+                if (spot.averagePrice <= 40) return 3;
+                return 4;
+            }
+            return null;
+        }
+
+        function formatHour(hour) {
+            const h = Math.floor(hour);
+            const minutes = Math.round((hour - h) * 60);
+            const suffix = h >= 12 ? 'PM' : 'AM';
+            const displayHour = ((h + 11) % 12) + 1;
+            const paddedMinutes = minutes.toString().padStart(2, '0');
+            return `${displayHour}:${paddedMinutes} ${suffix}`;
         }
 
         // Filter and display spots
@@ -916,13 +1379,54 @@
 
             if (filtered.length === 0) {
                 grid.innerHTML = '<div class="loading">No spots found</div>';
+                updateMapMarkers();
                 return;
             }
 
             // Store filtered spots for modal access
             window.filteredSpots = filtered;
-            grid.innerHTML = filtered.map((spot, index) => createSpotCard(spot, index)).join('');
+
+            const rows = [];
+            CATEGORY_OPTIONS.forEach(category => {
+                const matches = filtered.filter(spot => Array.isArray(spot.categories) && spot.categories.includes(category));
+                if (matches.length) {
+                    rows.push(createCategoryRow(category, matches, filtered));
+                }
+            });
+
+            const uncategorized = filtered.filter(spot => {
+                return !Array.isArray(spot.categories) || !spot.categories.some(cat => CATEGORY_OPTIONS.includes(cat));
+            });
+
+            if (uncategorized.length) {
+                rows.push(createCategoryRow('Other Picks', uncategorized, filtered));
+            }
+
+            if (rows.length === 0) {
+                rows.push(createCategoryRow('All Spots', filtered, filtered));
+            }
+
+            grid.innerHTML = rows.join('');
             updateMapMarkers();
+        }
+
+        function createCategoryRow(category, spots, filtered) {
+            const countLabel = `${spots.length} spot${spots.length !== 1 ? 's' : ''}`;
+            const cards = spots.map(spot => {
+                const index = filtered.indexOf(spot);
+                return createSpotCard(spot, index);
+            }).join('');
+            return `
+                <div class="category-row">
+                    <div class="category-row-header">
+                        <div class="category-row-title">${category}</div>
+                        <div class="category-row-count">${countLabel}</div>
+                    </div>
+                    <div class="category-row-list">
+                        ${cards}
+                    </div>
+                </div>
+            `;
         }
 
         // Open modal by index
